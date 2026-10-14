@@ -1395,6 +1395,7 @@
               "AgentBrokerEmployeeEzsignUserNormal",
               "AgentBrokerEmployeeNormalBuiltIn",
               "AgentBrokerEzsignuserNormal",
+              "AttachmentSpecificUser",
               "ClonableUsers",
               "EzsignuserBuiltIn",
               "Ezsignuser",
@@ -1416,6 +1417,13 @@
             ],
             "in": "query",
             "name": "eFilterActive",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Specify for which fkiAttachmentID we want to find users for. Only used when sSelector is AttachmentSpecificUser.",
+            "in": "query",
+            "name": "fkiAttachmentID",
             "required": false,
             "type": "string"
           },
@@ -3309,6 +3317,19 @@
       "minimum": 0,
       "type": "integer"
     },
+    "Field-pkiCompanyID": {
+      "description": "The unique ID of the Company",
+      "example": 1,
+      "maximum": 255,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "Field-pkiDepartmentID": {
+      "description": "The unique ID of the Department",
+      "example": 21,
+      "minimum": 0,
+      "type": "integer"
+    },
     "Field-pkiEzsigndocumentID": {
       "description": "The unique ID of the Ezsigndocument",
       "example": 97,
@@ -3888,6 +3909,12 @@
         "eUserEzsignprepaid": {
           "$ref": "#/definitions/Field-eUserEzsignprepaid"
         },
+        "fkiCompanyID": {
+          "$ref": "#/definitions/Field-pkiCompanyID"
+        },
+        "fkiDepartmentID": {
+          "$ref": "#/definitions/Field-pkiDepartmentID"
+        },
         "fkiEzsignuserID": {
           "$ref": "#/definitions/Field-pkiEzsignuserID"
         },
@@ -3927,8 +3954,10 @@
         "bActivesessionIssuperadmin",
         "eActivesessionEzsignaccess",
         "fkiLanguageID",
+        "fkiCompanyID",
         "sCompanyNameX",
         "pksCustomerCode",
+        "fkiDepartmentID",
         "sDepartmentNameX",
         "fkiSystemconfigurationtypeID",
         "eUserEzsignaccess",
@@ -4110,6 +4139,12 @@
         "eUserEzsignprepaid": {
           "$ref": "#/definitions/Field-eUserEzsignprepaid"
         },
+        "fkiCompanyID": {
+          "$ref": "#/definitions/Field-pkiCompanyID"
+        },
+        "fkiDepartmentID": {
+          "$ref": "#/definitions/Field-pkiDepartmentID"
+        },
         "fkiEzsignuserID": {
           "$ref": "#/definitions/Field-pkiEzsignuserID"
         },
@@ -4149,8 +4184,10 @@
         "bActivesessionIssuperadmin",
         "eActivesessionEzsignaccess",
         "fkiLanguageID",
+        "fkiCompanyID",
         "sCompanyNameX",
         "pksCustomerCode",
+        "fkiDepartmentID",
         "sDepartmentNameX",
         "fkiSystemconfigurationtypeID",
         "eUserEzsignaccess",
