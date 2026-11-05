@@ -202,41 +202,6 @@
         "summary": "Create multiple Ezsignsignatures/Ezsignformfieldgroups"
       }
     },
-    "/1/object/ezsigndocument/{pkiEzsigndocumentID}/getAttachments": {
-      "get": {
-        "produces": [
-          "application/json"
-        ],
-        "parameters": [
-          {
-            "description": "The unique ID of the Ezsigndocument",
-            "in": "path",
-            "minimum": 0,
-            "name": "pkiEzsigndocumentID",
-            "required": true,
-            "type": "integer"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "schema": {
-              "$ref": "#/definitions/ezsigndocument-getAttachments-v1-Response"
-            }
-          },
-          "404": {
-            "description": "The request failed. The element on which you were trying to work does not exists. Look for detail about the error in the body.",
-            "schema": {
-              "$ref": "#/definitions/Common-Response-Error"
-            }
-          }
-        },
-        "description": "",
-        "operationId": "Ezsigndocument_getAttachments_V1",
-        "summary": "Retrieve Ezsigndocument's Attachments",
-        "x-ms-visibility": "advanced"
-      }
-    },
     "/1/object/ezsigndocument/{pkiEzsigndocumentID}/getDownloadUrl/{eDocumentType}": {
       "get": {
         "produces": [
@@ -2314,254 +2279,6 @@
       "example": "Default",
       "type": "string"
     },
-    "Custom-Attachment-Response": {
-      "description": "A Custom Attachment Object",
-      "properties": {
-        "a_objAttachmentAttachment": {
-          "items": {
-            "$ref": "#/definitions/attachment-ResponseCompound"
-          },
-          "type": "array"
-        },
-        "a_objAttachmentVersion": {
-          "items": {
-            "$ref": "#/definitions/attachment-ResponseCompound"
-          },
-          "type": "array"
-        },
-        "bAttachmentDeleted": {
-          "$ref": "#/definitions/Field-bAttachmentDeleted"
-        },
-        "bAttachmentValid": {
-          "$ref": "#/definitions/Field-bAttachmentValid"
-        },
-        "eAttachmentDocumenttype": {
-          "$ref": "#/definitions/Field-eAttachmentDocumenttype"
-        },
-        "eAttachmentPrivacy": {
-          "$ref": "#/definitions/Field-eAttachmentPrivacy"
-        },
-        "eAttachmentType": {
-          "$ref": "#/definitions/Field-eAttachmentType"
-        },
-        "eAttachmentVerified": {
-          "$ref": "#/definitions/Field-eAttachmentVerified"
-        },
-        "fkiAdjustmentID": {
-          "$ref": "#/definitions/Field-pkiAdjustmentID"
-        },
-        "fkiAgentID": {
-          "$ref": "#/definitions/Field-pkiAgentID"
-        },
-        "fkiBankaccountID": {
-          "$ref": "#/definitions/Field-pkiBankaccountID"
-        },
-        "fkiBrokerID": {
-          "$ref": "#/definitions/Field-pkiBrokerID"
-        },
-        "fkiBuyercontractID": {
-          "$ref": "#/definitions/Field-pkiBuyercontractID"
-        },
-        "fkiCommissionadvanceID": {
-          "$ref": "#/definitions/Field-pkiCommissionadvanceID"
-        },
-        "fkiCommunicationID": {
-          "$ref": "#/definitions/Field-pkiCommunicationID"
-        },
-        "fkiComputerID": {
-          "$ref": "#/definitions/Field-pkiComputerID"
-        },
-        "fkiCustomerID": {
-          "$ref": "#/definitions/Field-pkiCustomerID"
-        },
-        "fkiCustomertemplateID": {
-          "$ref": "#/definitions/Field-pkiCustomertemplateID"
-        },
-        "fkiDepositID": {
-          "$ref": "#/definitions/Field-pkiDepositID"
-        },
-        "fkiDeposittransitchequeID": {
-          "$ref": "#/definitions/Field-pkiDeposittransitchequeID"
-        },
-        "fkiDisclosureID": {
-          "$ref": "#/definitions/Field-pkiDisclosureID"
-        },
-        "fkiDocumenttypechecklistID": {
-          "$ref": "#/definitions/Field-pkiDocumenttypechecklistID"
-        },
-        "fkiElectronicfundstransferID": {
-          "$ref": "#/definitions/Field-pkiElectronicfundstransferID"
-        },
-        "fkiEmployeeID": {
-          "$ref": "#/definitions/Field-pkiEmployeeID"
-        },
-        "fkiExternalbrokerID": {
-          "$ref": "#/definitions/Field-pkiExternalbrokerID"
-        },
-        "fkiEzcomadvanceserverID": {
-          "$ref": "#/definitions/Field-pkiEzcomadvanceserverID"
-        },
-        "fkiEzcomcompanyID": {
-          "$ref": "#/definitions/Field-pkiEzcomcompanyID"
-        },
-        "fkiEzsigndocumentID": {
-          "$ref": "#/definitions/Field-pkiEzsigndocumentID"
-        },
-        "fkiEzsigndocumentIDReference": {
-          "$ref": "#/definitions/Field-pkiEzsigndocumentID"
-        },
-        "fkiFolderID": {
-          "$ref": "#/definitions/Field-pkiFolderID"
-        },
-        "fkiFranchiseagenceID": {
-          "$ref": "#/definitions/Field-pkiFranchiseagenceID"
-        },
-        "fkiFranchisebrokerID": {
-          "$ref": "#/definitions/Field-pkiFranchisebrokerID"
-        },
-        "fkiFranchisecomplaintID": {
-          "$ref": "#/definitions/Field-pkiFranchisecomplaintID"
-        },
-        "fkiFranchisefranchiseID": {
-          "$ref": "#/definitions/Field-pkiFranchisefranchiseID"
-        },
-        "fkiFranchiseofficeID": {
-          "$ref": "#/definitions/Field-pkiFranchiseofficeID"
-        },
-        "fkiGhacqcontractID": {
-          "$ref": "#/definitions/Field-pkiGhacqcontractID"
-        },
-        "fkiInscriptionID": {
-          "$ref": "#/definitions/Field-pkiInscriptionID"
-        },
-        "fkiInscriptionnotauthenticatedID": {
-          "$ref": "#/definitions/Field-pkiInscriptionnotauthenticatedID"
-        },
-        "fkiInscriptiontempID": {
-          "$ref": "#/definitions/Field-pkiInscriptiontempID"
-        },
-        "fkiInvoiceID": {
-          "$ref": "#/definitions/Field-pkiInvoiceID"
-        },
-        "fkiLeadID": {
-          "$ref": "#/definitions/Field-pkiLeadID"
-        },
-        "fkiMarketingfollowID": {
-          "$ref": "#/definitions/Field-pkiMarketingfollowID"
-        },
-        "fkiMarketingprogramID": {
-          "$ref": "#/definitions/Field-pkiMarketingprogramID"
-        },
-        "fkiNotaryID": {
-          "$ref": "#/definitions/Field-pkiNotaryID"
-        },
-        "fkiOfficetaxreportID": {
-          "$ref": "#/definitions/Field-pkiOfficetaxreportID"
-        },
-        "fkiOtherincomeID": {
-          "$ref": "#/definitions/Field-pkiOtherincomeID"
-        },
-        "fkiPaymentpreparationID": {
-          "$ref": "#/definitions/Field-pkiPaymentpreparationID"
-        },
-        "fkiPurchaseID": {
-          "$ref": "#/definitions/Field-pkiPurchaseID"
-        },
-        "fkiReconciliationID": {
-          "$ref": "#/definitions/Field-pkiReconciliationID"
-        },
-        "fkiRejectedoffertopurchaseID": {
-          "$ref": "#/definitions/Field-pkiRejectedoffertopurchaseID"
-        },
-        "fkiSalaryID": {
-          "$ref": "#/definitions/Field-pkiSalaryID"
-        },
-        "fkiSupplierID": {
-          "$ref": "#/definitions/Field-pkiSupplierID"
-        },
-        "fkiTemplateID": {
-          "$ref": "#/definitions/Field-pkiTemplateID"
-        },
-        "fkiTranqcontractID": {
-          "$ref": "#/definitions/Field-pkiTranqcontractID"
-        },
-        "fkiUserIDOwner": {
-          "$ref": "#/definitions/Field-pkiUserID"
-        },
-        "fkiUserIDSpecific": {
-          "$ref": "#/definitions/Field-pkiUserID"
-        },
-        "iAttachmentEDMmoduleflag": {
-          "$ref": "#/definitions/Field-iAttachmentEDMmoduleflag"
-        },
-        "iAttachmentSize": {
-          "$ref": "#/definitions/Field-iAttachmentSize"
-        },
-        "objAttachmentProof": {
-          "$ref": "#/definitions/attachment-ResponseCompound"
-        },
-        "objAttachmentProofdocument": {
-          "$ref": "#/definitions/attachment-ResponseCompound"
-        },
-        "objAudit": {
-          "$ref": "#/definitions/Common-Audit"
-        },
-        "objUserSpecific": {
-          "$ref": "#/definitions/Custom-UserName-Response"
-        },
-        "pkiAttachmentID": {
-          "$ref": "#/definitions/Field-pkiAttachmentID"
-        },
-        "sAttachmentCategory": {
-          "$ref": "#/definitions/Field-sAttachmentCategory"
-        },
-        "sAttachmentMD5": {
-          "$ref": "#/definitions/Field-sAttachmentMD5"
-        },
-        "sAttachmentName": {
-          "$ref": "#/definitions/Field-sAttachmentName"
-        },
-        "sDocumenttypeNameX": {
-          "$ref": "#/definitions/Field-sDocumenttypeNameX"
-        },
-        "tAttachmentRejectioncomment": {
-          "$ref": "#/definitions/Field-tAttachmentRejectioncomment"
-        }
-      },
-      "required": [
-        "pkiAttachmentID",
-        "eAttachmentDocumenttype",
-        "sAttachmentName",
-        "sAttachmentCategory",
-        "eAttachmentPrivacy",
-        "eAttachmentType",
-        "iAttachmentSize",
-        "sAttachmentMD5",
-        "bAttachmentDeleted",
-        "bAttachmentValid",
-        "eAttachmentVerified"
-      ],
-      "type": "object"
-    },
-    "Custom-Attachmentdocumenttype-Response": {
-      "description": "An Attachmentdocumenttype",
-      "properties": {
-        "a_objAttachment": {
-          "items": {
-            "$ref": "#/definitions/Custom-Attachment-Response"
-          },
-          "type": "array"
-        },
-        "eAttachmentDocumenttype": {
-          "$ref": "#/definitions/Field-eAttachmentDocumenttype"
-        }
-      },
-      "required": [
-        "eAttachmentDocumenttype",
-        "a_objAttachment"
-      ],
-      "type": "object"
-    },
     "Custom-CreateEzsignelementsPositionedByWord-Request": {
       "description": "A CreateEzsignelementsPositionedByWord object",
       "properties": {
@@ -2942,31 +2659,6 @@
       ],
       "type": "object"
     },
-    "Custom-UserName-Response": {
-      "description": "A User name Object",
-      "properties": {
-        "sContacttitleNameX": {
-          "$ref": "#/definitions/Field-sContacttitleNameX"
-        },
-        "sUserFirstname": {
-          "$ref": "#/definitions/Field-sUserFirstname"
-        },
-        "sUserJobtitle": {
-          "$ref": "#/definitions/Field-sUserJobtitle"
-        },
-        "sUserLastname": {
-          "$ref": "#/definitions/Field-sUserLastname"
-        },
-        "sUserLoginname": {
-          "$ref": "#/definitions/Field-sUserLoginname"
-        }
-      },
-      "required": [
-        "sUserLastname",
-        "sUserFirstname"
-      ],
-      "type": "object"
-    },
     "Field-bActivesessionAttachment": {
       "description": "Can access attachment when we clone a user",
       "example": false,
@@ -2995,16 +2687,6 @@
     "Field-bActivesessionRealestatecompleted": {
       "description": "Can access closed realestate folders when we clone a user",
       "example": false,
-      "type": "boolean"
-    },
-    "Field-bAttachmentDeleted": {
-      "description": "Whether if it's deleted",
-      "example": false,
-      "type": "boolean"
-    },
-    "Field-bAttachmentValid": {
-      "description": "Whether if it's valid",
-      "example": true,
       "type": "boolean"
     },
     "Field-bEzsigndocumentHassignedsignatures": {
@@ -3282,98 +2964,6 @@
       "example": "Sunday",
       "type": "string"
     },
-    "Field-eAttachmentDocumenttype": {
-      "description": "The documenttype of the Attachment",
-      "enum": [
-        "Adjustment",
-        "Agent",
-        "Bankaccount",
-        "Broker",
-        "Buyercontract",
-        "Commissionadvance",
-        "Communication",
-        "Customer",
-        "Customertemplate",
-        "Deposit",
-        "Deposittransitcheque",
-        "Disclosure",
-        "Electronicfundstransfer",
-        "Employee",
-        "Externalbroker",
-        "Ezcomadvanceserver",
-        "Ezcomcompany",
-        "Ezsigndocument",
-        "EzsigndocumentProof",
-        "EzsigndocumentProofdocument",
-        "Ezsigndocumentgroup",
-        "EzsigndocumentgroupProof",
-        "EzsigndocumentgroupProofdocument",
-        "EzsigndocumentAttachment",
-        "Folder",
-        "Franchiseagence",
-        "Franchisebroker",
-        "Franchisecomplaint",
-        "Franchisefranchise",
-        "Franchiseoffice",
-        "Ghacqcontract",
-        "Inscription",
-        "Inscriptionnotauthenticated",
-        "Inscriptiontemp",
-        "Invoice",
-        "Lead",
-        "Marketingfollow",
-        "Marketingprogram",
-        "Notary",
-        "Officetaxreport",
-        "Otherincome",
-        "Paymentpreparation",
-        "Purchase",
-        "Reconciliation",
-        "Rejectedoffertopurchase",
-        "Salary",
-        "Supplier",
-        "Template",
-        "Tranqcontract"
-      ],
-      "example": "Adjustment",
-      "type": "string"
-    },
-    "Field-eAttachmentPrivacy": {
-      "description": "The privacy of the Attachment",
-      "enum": [
-        "All",
-        "Inscriptor",
-        "Seller",
-        "Administration",
-        "Creator",
-        "Specificuser"
-      ],
-      "example": "All",
-      "type": "string"
-    },
-    "Field-eAttachmentType": {
-      "description": "The type of the Attachment",
-      "enum": [
-        "Other",
-        "Pdf",
-        "PdfGenerated",
-        "PdfScanned",
-        "Ezsign"
-      ],
-      "example": "Other",
-      "type": "string"
-    },
-    "Field-eAttachmentVerified": {
-      "description": "The verified of the Attachment",
-      "enum": [
-        "No",
-        "Yes",
-        "Rejected",
-        "Pending"
-      ],
-      "example": "No",
-      "type": "string"
-    },
     "Field-eCreditcardtransactionAvsresult": {
       "description": "The result for the address validation",
       "enum": [
@@ -3613,20 +3203,6 @@
       "example": "EzsignUser",
       "type": "string"
     },
-    "Field-iAttachmentEDMmoduleflag": {
-      "description": "The edmmoduleflag of the Attachment",
-      "example": 65,
-      "maximum": 255,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-iAttachmentSize": {
-      "description": "The size of the Attachment",
-      "example": 277465200,
-      "maximum": 4294967295,
-      "minimum": 0,
-      "type": "integer"
-    },
     "Field-iEzsigndocumentOrder": {
       "description": "The order in which the Ezsigndocument will be presented to the signatory in the Ezsignfolder.",
       "example": 1,
@@ -3723,61 +3299,15 @@
       "minimum": 5,
       "type": "integer"
     },
-    "Field-pkiAdjustmentID": {
-      "description": "The unique ID of the Adjustment",
-      "example": 202,
-      "maximum": 65535,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiAgentID": {
-      "description": "The unique ID of the Agent.",
-      "example": 1,
-      "minimum": 0,
-      "type": "integer"
-    },
     "Field-pkiApikeyID": {
       "description": "The unique ID of the Apikey",
       "example": 99,
       "minimum": 0,
       "type": "integer"
     },
-    "Field-pkiAttachmentID": {
-      "description": "The unique ID of the Attachment.",
-      "example": 1,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiBankaccountID": {
-      "description": "The unique ID of the Bankaccount",
-      "example": 46,
-      "maximum": 255,
-      "minimum": 0,
-      "type": "integer"
-    },
     "Field-pkiBillingentityinternalID": {
       "description": "The unique ID of the Billingentityinternal.",
       "example": 1,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiBrokerID": {
-      "description": "The unique ID of the Broker.",
-      "example": 26,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiBuyercontractID": {
-      "description": "The unique ID of the Buyercontract",
-      "example": 38,
-      "maximum": 65535,
-      "minimum": 1,
-      "type": "integer"
-    },
-    "Field-pkiCommissionadvanceID": {
-      "description": "The unique ID of the Commissionadvance",
-      "example": 115,
-      "maximum": 65535,
       "minimum": 0,
       "type": "integer"
     },
@@ -3794,90 +3324,9 @@
       "minimum": 1,
       "type": "integer"
     },
-    "Field-pkiComputerID": {
-      "description": "The unique ID of the Computer",
-      "example": 249,
-      "maximum": 65535,
-      "minimum": 1,
-      "type": "integer"
-    },
-    "Field-pkiCustomerID": {
-      "description": "The unique ID of the Customer.",
-      "example": 18,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiCustomertemplateID": {
-      "description": "The unique ID of the Customertemplate",
-      "example": 152,
-      "maximum": 65535,
-      "minimum": 0,
-      "type": "integer"
-    },
     "Field-pkiDepartmentID": {
       "description": "The unique ID of the Department",
       "example": 21,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiDepositID": {
-      "description": "The unique ID of the Deposit",
-      "example": 54,
-      "maximum": 16777215,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiDeposittransitchequeID": {
-      "description": "The unique ID of the Deposittransitcheque",
-      "example": 251,
-      "maximum": 65535,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiDisclosureID": {
-      "description": "The unique ID of the Disclosure",
-      "example": 51,
-      "maximum": 65535,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiDocumenttypechecklistID": {
-      "description": "The unique ID of the Documenttypechecklist",
-      "example": 191,
-      "maximum": 16777215,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiElectronicfundstransferID": {
-      "description": "The unique ID of the Electronicfundstransfer",
-      "example": 1262,
-      "maximum": 65535,
-      "minimum": 1,
-      "type": "integer"
-    },
-    "Field-pkiEmployeeID": {
-      "description": "The unique ID of the Employee.",
-      "example": 31,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiExternalbrokerID": {
-      "description": "The unique ID of the Externalbroker.",
-      "example": 1,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiEzcomadvanceserverID": {
-      "description": "The unique ID of the Ezcomadvanceserver",
-      "example": 238,
-      "maximum": 16777215,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiEzcomcompanyID": {
-      "description": "The unique ID of the Ezcomcompany",
-      "example": 170,
-      "maximum": 65535,
       "minimum": 0,
       "type": "integer"
     },
@@ -4016,13 +3465,6 @@
       "minimum": 0,
       "type": "integer"
     },
-    "Field-pkiFolderID": {
-      "description": "The unique ID of the Folder",
-      "example": 81,
-      "maximum": 65535,
-      "minimum": 0,
-      "type": "integer"
-    },
     "Field-pkiFontID": {
       "description": "The unique ID of the Font",
       "example": 1,
@@ -4036,61 +3478,9 @@
       "minimum": 0,
       "type": "integer"
     },
-    "Field-pkiFranchisebrokerID": {
-      "description": "The unique ID of the Franchisebroker",
-      "example": 61,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiFranchisecomplaintID": {
-      "description": "The unique ID of the Franchisecomplaint",
-      "example": 24,
-      "maximum": 65535,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiFranchisefranchiseID": {
-      "description": "The unique ID of the Franchisefranchise",
-      "example": 156,
-      "maximum": 65535,
-      "minimum": 0,
-      "type": "integer"
-    },
     "Field-pkiFranchiseofficeID": {
       "description": "The unique ID of the Franchisereoffice",
       "example": 50,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiGhacqcontractID": {
-      "description": "The unique ID of the Ghacqcontract",
-      "example": 217,
-      "maximum": 16777215,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiInscriptionID": {
-      "description": "The unique ID of the Inscription.",
-      "example": 17,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiInscriptionnotauthenticatedID": {
-      "description": "The unique ID of the Inscriptionnotauthenticated.",
-      "example": 24,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiInscriptiontempID": {
-      "description": "The unique ID of the Inscriptiontemp",
-      "example": 2445,
-      "maximum": 16777215,
-      "minimum": 1,
-      "type": "integer"
-    },
-    "Field-pkiInvoiceID": {
-      "description": "The unique ID of the Invoice.",
-      "example": 1,
       "minimum": 0,
       "type": "integer"
     },
@@ -4110,83 +3500,9 @@
         "value-title": "sLanguageNameX"
       }
     },
-    "Field-pkiLeadID": {
-      "description": "The unique ID of the Lead",
-      "example": 117,
-      "maximum": 65535,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiMarketingfollowID": {
-      "description": "The unique ID of the Marketingfollow",
-      "example": 45,
-      "maximum": 65535,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiMarketingprogramID": {
-      "description": "The unique ID of the Marketingprogram",
-      "example": 178,
-      "maximum": 255,
-      "minimum": 0,
-      "type": "integer"
-    },
     "Field-pkiModulesectionID": {
       "description": "The unique ID of the Modulesection",
       "example": 53,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiNotaryID": {
-      "description": "The unique ID of the Notary.",
-      "example": 1,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiOfficetaxreportID": {
-      "description": "The unique ID of the Officetaxreport",
-      "example": 200,
-      "maximum": 65535,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiOtherincomeID": {
-      "description": "The unique ID of the Otherincome",
-      "example": 142,
-      "maximum": 65535,
-      "minimum": 1,
-      "type": "integer"
-    },
-    "Field-pkiPaymentpreparationID": {
-      "description": "The unique ID of the Paymentpreparation",
-      "example": 124,
-      "maximum": 16777215,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiPurchaseID": {
-      "description": "The unique ID of the Purchase",
-      "example": 155,
-      "type": "integer"
-    },
-    "Field-pkiReconciliationID": {
-      "description": "The unique ID of the Reconciliation",
-      "example": 140,
-      "maximum": 65535,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiRejectedoffertopurchaseID": {
-      "description": "The unique ID of the Rejectedoffertopurchase",
-      "example": 532,
-      "maximum": 65535,
-      "minimum": 1,
-      "type": "integer"
-    },
-    "Field-pkiSalaryID": {
-      "description": "The unique ID of the Salary",
-      "example": 73,
-      "maximum": 16777215,
       "minimum": 0,
       "type": "integer"
     },
@@ -4212,12 +3528,6 @@
       "minimum": 0,
       "type": "integer"
     },
-    "Field-pkiSupplierID": {
-      "description": "The unique ID of the Supplier.",
-      "example": 1,
-      "minimum": 0,
-      "type": "integer"
-    },
     "Field-pkiSystemconfigurationtypeID": {
       "description": "The unique ID of the Systemconfigurationtype",
       "example": 28,
@@ -4240,23 +3550,9 @@
         "value-title": "sTaxassignmentDescriptionX"
       }
     },
-    "Field-pkiTemplateID": {
-      "description": "The unique ID of the Template",
-      "example": 232,
-      "maximum": 65535,
-      "minimum": 0,
-      "type": "integer"
-    },
     "Field-pkiTimezoneID": {
       "description": "The unique ID of the Timezone",
       "example": 247,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "Field-pkiTranqcontractID": {
-      "description": "The unique ID of the Tranqcontract",
-      "example": 39,
-      "maximum": 16777215,
       "minimum": 0,
       "type": "integer"
     },
@@ -4302,24 +3598,6 @@
       "example": "Project X",
       "type": "string"
     },
-    "Field-sAttachmentCategory": {
-      "description": "The attachment category",
-      "example": "Inscription",
-      "pattern": "^(?!\\.{1,2}$)(?!.*[ .]$)(?!(?:CON|PRN|AUX|NUL|COM(?:[1-9]|[¹²³])|LPT(?:[1-9]|[¹²³]))(?:\\.|$))[^\\x00-\\x1F<>:\"/\\\\\\\\|?*]{0,75}$",
-      "type": "string"
-    },
-    "Field-sAttachmentMD5": {
-      "description": "The MD5 of the Attachment",
-      "example": "2cb29026e8a93c930e71598579400db6",
-      "pattern": "^[a-f0-9]{32}$",
-      "type": "string"
-    },
-    "Field-sAttachmentName": {
-      "description": "The name of the Attachment",
-      "example": "Document.pdf",
-      "pattern": "^(?!\\.{1,2}$)(?!.*[ .]$)(?!(?:CON|PRN|AUX|NUL|COM(?:[1-9]|[¹²³])|LPT(?:[1-9]|[¹²³]))(?:\\.|$))[^\\x00-\\x1F<>:\"/\\\\\\\\|?*]{1,75}$",
-      "type": "string"
-    },
     "Field-sBillingentityinternalDescriptionX": {
       "description": "The description of the Billingentityinternal in the language of the requester",
       "example": "Default",
@@ -4340,12 +3618,6 @@
       "description": "The Last name of the contact",
       "example": "Doe",
       "pattern": "^.{1,25}$",
-      "type": "string"
-    },
-    "Field-sContacttitleNameX": {
-      "description": "The name of the Contacttitle in the language of the requester",
-      "example": "Sir",
-      "pattern": "^.{0,10}$",
       "type": "string"
     },
     "Field-sCreditcardtransactionISOcode": {
@@ -4369,12 +3641,6 @@
     "Field-sDepartmentNameX": {
       "description": "The Name of the Department in the language of the requester",
       "example": "Head Office",
-      "type": "string"
-    },
-    "Field-sDocumenttypeNameX": {
-      "description": "The name of the Documenttype in the language of the requester",
-      "example": "Loan deed",
-      "pattern": "^.{0,55}$",
       "type": "string"
     },
     "Field-sEmailAddress": {
@@ -4514,12 +3780,6 @@
       "example": "John",
       "type": "string"
     },
-    "Field-sUserJobtitle": {
-      "description": "The job title of the user",
-      "example": "Sales Representative",
-      "pattern": "^.{0,50}$",
-      "type": "string"
-    },
     "Field-sUserLastname": {
       "description": "The last name of the user",
       "example": "Doe",
@@ -4534,12 +3794,6 @@
     "Field-sUserlogintypeDescriptionX": {
       "description": "The description of the Userlogintype in the language of the requester",
       "example": "Email and phone or SMS",
-      "type": "string"
-    },
-    "Field-tAttachmentRejectioncomment": {
-      "description": "The rejectioncomment of the Attachment",
-      "example": "Unreadable",
-      "pattern": "^.{0,65535}$",
       "type": "string"
     },
     "Field-tEzsigndocumentDeclinedtosignreason": {
@@ -4971,217 +4225,6 @@
       },
       "required": [
         "objActivesession"
-      ],
-      "type": "object"
-    },
-    "attachment-ResponseCompound": {
-      "description": "A Attachment Object",
-      "properties": {
-        "bAttachmentDeleted": {
-          "$ref": "#/definitions/Field-bAttachmentDeleted"
-        },
-        "bAttachmentValid": {
-          "$ref": "#/definitions/Field-bAttachmentValid"
-        },
-        "eAttachmentDocumenttype": {
-          "$ref": "#/definitions/Field-eAttachmentDocumenttype"
-        },
-        "eAttachmentPrivacy": {
-          "$ref": "#/definitions/Field-eAttachmentPrivacy"
-        },
-        "eAttachmentType": {
-          "$ref": "#/definitions/Field-eAttachmentType"
-        },
-        "eAttachmentVerified": {
-          "$ref": "#/definitions/Field-eAttachmentVerified"
-        },
-        "fkiAdjustmentID": {
-          "$ref": "#/definitions/Field-pkiAdjustmentID"
-        },
-        "fkiAgentID": {
-          "$ref": "#/definitions/Field-pkiAgentID"
-        },
-        "fkiBankaccountID": {
-          "$ref": "#/definitions/Field-pkiBankaccountID"
-        },
-        "fkiBrokerID": {
-          "$ref": "#/definitions/Field-pkiBrokerID"
-        },
-        "fkiBuyercontractID": {
-          "$ref": "#/definitions/Field-pkiBuyercontractID"
-        },
-        "fkiCommissionadvanceID": {
-          "$ref": "#/definitions/Field-pkiCommissionadvanceID"
-        },
-        "fkiCommunicationID": {
-          "$ref": "#/definitions/Field-pkiCommunicationID"
-        },
-        "fkiComputerID": {
-          "$ref": "#/definitions/Field-pkiComputerID"
-        },
-        "fkiCustomerID": {
-          "$ref": "#/definitions/Field-pkiCustomerID"
-        },
-        "fkiCustomertemplateID": {
-          "$ref": "#/definitions/Field-pkiCustomertemplateID"
-        },
-        "fkiDepositID": {
-          "$ref": "#/definitions/Field-pkiDepositID"
-        },
-        "fkiDeposittransitchequeID": {
-          "$ref": "#/definitions/Field-pkiDeposittransitchequeID"
-        },
-        "fkiDisclosureID": {
-          "$ref": "#/definitions/Field-pkiDisclosureID"
-        },
-        "fkiDocumenttypechecklistID": {
-          "$ref": "#/definitions/Field-pkiDocumenttypechecklistID"
-        },
-        "fkiElectronicfundstransferID": {
-          "$ref": "#/definitions/Field-pkiElectronicfundstransferID"
-        },
-        "fkiEmployeeID": {
-          "$ref": "#/definitions/Field-pkiEmployeeID"
-        },
-        "fkiExternalbrokerID": {
-          "$ref": "#/definitions/Field-pkiExternalbrokerID"
-        },
-        "fkiEzcomadvanceserverID": {
-          "$ref": "#/definitions/Field-pkiEzcomadvanceserverID"
-        },
-        "fkiEzcomcompanyID": {
-          "$ref": "#/definitions/Field-pkiEzcomcompanyID"
-        },
-        "fkiEzsigndocumentID": {
-          "$ref": "#/definitions/Field-pkiEzsigndocumentID"
-        },
-        "fkiEzsigndocumentIDReference": {
-          "$ref": "#/definitions/Field-pkiEzsigndocumentID"
-        },
-        "fkiFolderID": {
-          "$ref": "#/definitions/Field-pkiFolderID"
-        },
-        "fkiFranchiseagenceID": {
-          "$ref": "#/definitions/Field-pkiFranchiseagenceID"
-        },
-        "fkiFranchisebrokerID": {
-          "$ref": "#/definitions/Field-pkiFranchisebrokerID"
-        },
-        "fkiFranchisecomplaintID": {
-          "$ref": "#/definitions/Field-pkiFranchisecomplaintID"
-        },
-        "fkiFranchisefranchiseID": {
-          "$ref": "#/definitions/Field-pkiFranchisefranchiseID"
-        },
-        "fkiFranchiseofficeID": {
-          "$ref": "#/definitions/Field-pkiFranchiseofficeID"
-        },
-        "fkiGhacqcontractID": {
-          "$ref": "#/definitions/Field-pkiGhacqcontractID"
-        },
-        "fkiInscriptionID": {
-          "$ref": "#/definitions/Field-pkiInscriptionID"
-        },
-        "fkiInscriptionnotauthenticatedID": {
-          "$ref": "#/definitions/Field-pkiInscriptionnotauthenticatedID"
-        },
-        "fkiInscriptiontempID": {
-          "$ref": "#/definitions/Field-pkiInscriptiontempID"
-        },
-        "fkiInvoiceID": {
-          "$ref": "#/definitions/Field-pkiInvoiceID"
-        },
-        "fkiLeadID": {
-          "$ref": "#/definitions/Field-pkiLeadID"
-        },
-        "fkiMarketingfollowID": {
-          "$ref": "#/definitions/Field-pkiMarketingfollowID"
-        },
-        "fkiMarketingprogramID": {
-          "$ref": "#/definitions/Field-pkiMarketingprogramID"
-        },
-        "fkiNotaryID": {
-          "$ref": "#/definitions/Field-pkiNotaryID"
-        },
-        "fkiOfficetaxreportID": {
-          "$ref": "#/definitions/Field-pkiOfficetaxreportID"
-        },
-        "fkiOtherincomeID": {
-          "$ref": "#/definitions/Field-pkiOtherincomeID"
-        },
-        "fkiPaymentpreparationID": {
-          "$ref": "#/definitions/Field-pkiPaymentpreparationID"
-        },
-        "fkiPurchaseID": {
-          "$ref": "#/definitions/Field-pkiPurchaseID"
-        },
-        "fkiReconciliationID": {
-          "$ref": "#/definitions/Field-pkiReconciliationID"
-        },
-        "fkiRejectedoffertopurchaseID": {
-          "$ref": "#/definitions/Field-pkiRejectedoffertopurchaseID"
-        },
-        "fkiSalaryID": {
-          "$ref": "#/definitions/Field-pkiSalaryID"
-        },
-        "fkiSupplierID": {
-          "$ref": "#/definitions/Field-pkiSupplierID"
-        },
-        "fkiTemplateID": {
-          "$ref": "#/definitions/Field-pkiTemplateID"
-        },
-        "fkiTranqcontractID": {
-          "$ref": "#/definitions/Field-pkiTranqcontractID"
-        },
-        "fkiUserIDOwner": {
-          "$ref": "#/definitions/Field-pkiUserID"
-        },
-        "fkiUserIDSpecific": {
-          "$ref": "#/definitions/Field-pkiUserID"
-        },
-        "iAttachmentEDMmoduleflag": {
-          "$ref": "#/definitions/Field-iAttachmentEDMmoduleflag"
-        },
-        "iAttachmentSize": {
-          "$ref": "#/definitions/Field-iAttachmentSize"
-        },
-        "objAudit": {
-          "$ref": "#/definitions/Common-Audit"
-        },
-        "objUserSpecific": {
-          "$ref": "#/definitions/Custom-UserName-Response"
-        },
-        "pkiAttachmentID": {
-          "$ref": "#/definitions/Field-pkiAttachmentID"
-        },
-        "sAttachmentCategory": {
-          "$ref": "#/definitions/Field-sAttachmentCategory"
-        },
-        "sAttachmentMD5": {
-          "$ref": "#/definitions/Field-sAttachmentMD5"
-        },
-        "sAttachmentName": {
-          "$ref": "#/definitions/Field-sAttachmentName"
-        },
-        "sDocumenttypeNameX": {
-          "$ref": "#/definitions/Field-sDocumenttypeNameX"
-        },
-        "tAttachmentRejectioncomment": {
-          "$ref": "#/definitions/Field-tAttachmentRejectioncomment"
-        }
-      },
-      "required": [
-        "pkiAttachmentID",
-        "eAttachmentDocumenttype",
-        "sAttachmentName",
-        "sAttachmentCategory",
-        "eAttachmentPrivacy",
-        "eAttachmentType",
-        "iAttachmentSize",
-        "sAttachmentMD5",
-        "bAttachmentDeleted",
-        "bAttachmentValid",
-        "eAttachmentVerified"
       ],
       "type": "object"
     },
@@ -5990,40 +5033,6 @@
       },
       "required": [
         "a_objEzsigndocument"
-      ],
-      "type": "object"
-    },
-    "ezsigndocument-getAttachments-v1-Response": {
-      "description": "Response for GET /1/object/ezsigndocument/{pkiEzsigndocumentID}/getAttachments",
-      "properties": {
-        "mPayload": {
-          "$ref": "#/definitions/ezsigndocument-getAttachments-v1-Response-mPayload"
-        },
-        "objDebug": {
-          "$ref": "#/definitions/Common-Response-objDebug"
-        },
-        "objDebugPayload": {
-          "$ref": "#/definitions/Common-Response-objDebugPayload"
-        }
-      },
-      "required": [
-        "mPayload",
-        "objDebugPayload"
-      ],
-      "type": "object"
-    },
-    "ezsigndocument-getAttachments-v1-Response-mPayload": {
-      "description": "Response for GET /1/object/ezsigndocument/{pkiEzsigndocumentID}/getAttachments",
-      "properties": {
-        "a_objAttachmentdocumenttype": {
-          "items": {
-            "$ref": "#/definitions/Custom-Attachmentdocumenttype-Response"
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "a_objAttachmentdocumenttype"
       ],
       "type": "object"
     },
