@@ -49,7 +49,12 @@
         },
         "description": "This endpoint returns the communication body.",
         "operationId": "Communication_GetCommunicationBody_V1",
-        "summary": "Retrieve the communication body"
+        "summary": "Retrieve the communication body",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/1/object/ezsigndocument/{pkiEzsigndocumentID}/getDownloadUrl/{eDocumentType}": {
@@ -104,7 +109,12 @@
         },
         "description": "This endpoint returns URLs to different files that can be downloaded during the signing process.\n\nThese links will expire after 5 minutes so the download of the file should be made soon after retrieving the link.",
         "operationId": "Ezsigndocument_GetDownloadUrl_V1",
-        "summary": "Retrieve a URL to download documents"
+        "summary": "Retrieve a URL to download documents",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/1/object/ezsigndocument/{pkiEzsigndocumentID}/prefillEzsignform": {
@@ -156,7 +166,12 @@
         "description": "Using this endpoint, you can prefill an Ezsignform.\n\nTo fill Ezsignformfield with type **Dropdown**, **Text**, **Textarea**, **Checkbox**, **Date**, **Number**, you must provide properties sEzsignformfieldgroupLabel and sEzsignformfieldLabel.\n\nTo fill Ezsignformfield with type **Radio**, you must provide only the property sEzsignformfieldgroupLabel.\n\nIn **PowerAutomate** if you need to add a line feed in sEzsignformfieldEnteredvalue, you should do it like this: concat('string1',decodeUriComponent('%0A'),'string2',decodeUriComponent('%0A'),'string3')",
         "operationId": "Ezsigndocument_PrefillEzsignform_V1",
         "summary": "Prefill an Ezsignform",
-        "x-ms-visibility": "advanced"
+        "x-ms-visibility": "advanced",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/1/object/ezsignfolder/{pkiEzsignfolderID}/dispose": {
@@ -207,7 +222,12 @@
         },
         "description": "",
         "operationId": "Ezsignfolder_Dispose_V1",
-        "summary": "Dispose the Ezsignfolder"
+        "summary": "Dispose the Ezsignfolder",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/1/object/ezsignfolder/{pkiEzsignfolderID}/duplicate": {
@@ -258,7 +278,12 @@
         },
         "description": "",
         "operationId": "Ezsignfolder_Duplicate_V1",
-        "summary": "Duplicate the Ezsignfolder"
+        "summary": "Duplicate the Ezsignfolder",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/2/object/activesession/getCurrent": {
@@ -302,7 +327,12 @@
         "description": "Retrieve the details about the current activesession",
         "operationId": "Activesession_GetCurrent_V2",
         "summary": "Get Current Activesession",
-        "x-ms-visibility": "advanced"
+        "x-ms-visibility": "advanced",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/2/object/ezsigndocument/{pkiEzsigndocumentID}/applyEzsigntemplateglobal": {
@@ -354,7 +384,11 @@
         "description": "This endpoint applies a predefined template to the ezsign document.\nThis allows to automatically apply all the form and signature fields on a document in a single step.\n\nThe document must not already have fields otherwise an error will be returned.",
         "operationId": "Ezsigndocument_ApplyEzsigntemplateglobal_V2",
         "summary": "Apply an Ezsigntemplateglobal to the Ezsigndocument",
-        "x-ms-visibility": "important"
+        "x-ms-visibility": "important",
+        "x-presentations": [
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/2/object/ezsigndocument/{pkiEzsigndocumentID}/createEzsignelementsPositionedByWord": {
@@ -405,7 +439,12 @@
         },
         "description": "Using this endpoint, you can create multiple Ezsignsignatures/Ezsignformfieldgroups positioned by word at the same time.",
         "operationId": "Ezsigndocument_CreateEzsignelementsPositionedByWord_V2",
-        "summary": "Create multiple Ezsignsignatures/Ezsignformfieldgroups"
+        "summary": "Create multiple Ezsignsignatures/Ezsignformfieldgroups",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/2/object/ezsignfolder/{pkiEzsignfolderID}/getEzsigndocuments": {
@@ -440,7 +479,12 @@
         "description": "",
         "operationId": "Ezsignfolder_GetEzsigndocuments_V2",
         "summary": "Retrieve an existing Ezsignfolder's Ezsigndocuments",
-        "x-ms-visibility": "advanced"
+        "x-ms-visibility": "advanced",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/2/object/ezsignfolder/{pkiEzsignfolderID}/reorder": {
@@ -491,7 +535,12 @@
         },
         "operationId": "Ezsignfolder_Reorder_V2",
         "summary": "Reorder Ezsigndocuments in the Ezsignfolder",
-        "x-ms-visibility": "advanced"
+        "x-ms-visibility": "advanced",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/2/object/ezsignfoldertype/getAutocomplete/{sSelector}": {
@@ -557,7 +606,12 @@
         "description": "Get the list of Ezsignfoldertype to be used in a dropdown or autocomplete control.",
         "operationId": "Ezsignfoldertype_GetAutocomplete_V2",
         "summary": "Retrieve Ezsignfoldertypes and IDs",
-        "x-ms-visibility": "advanced"
+        "x-ms-visibility": "advanced",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/2/object/ezsigntemplate/getAutocomplete/{sSelector}": {
@@ -627,7 +681,12 @@
         "description": "Get the list of Ezsigntemplate to be used in a dropdown or autocomplete control.",
         "operationId": "Ezsigntemplate_GetAutocomplete_V2",
         "summary": "Retrieve Ezsigntemplates and IDs",
-        "x-ms-visibility": "advanced"
+        "x-ms-visibility": "advanced",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/2/object/ezsigntemplateglobal/getAutocomplete/{sSelector}": {
@@ -690,7 +749,12 @@
         "description": "Get the list of Ezsigntemplateglobal to be used in a dropdown or autocomplete control.",
         "operationId": "Ezsigntemplateglobal_GetAutocomplete_V2",
         "summary": "Retrieve Ezsigntemplateglobals and IDs",
-        "x-ms-visibility": "advanced"
+        "x-ms-visibility": "advanced",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/2/object/ezsigntemplatepackage/getAutocomplete/{sSelector}": {
@@ -761,7 +825,12 @@
         "description": "Get the list of Ezsigntemplatepackage to be used in a dropdown or autocomplete control.",
         "operationId": "Ezsigntemplatepackage_GetAutocomplete_V2",
         "summary": "Retrieve Ezsigntemplatepackages and IDs",
-        "x-ms-visibility": "advanced"
+        "x-ms-visibility": "advanced",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/2/object/ezsigntsarequirement/getAutocomplete/{sSelector}": {
@@ -844,7 +913,12 @@
         "description": "Get the list of Ezsigntsarequirement to be used in a dropdown or autocomplete control.",
         "operationId": "Ezsigntsarequirement_GetAutocomplete_V2",
         "summary": "Retrieve Ezsigntsarequirements and IDs",
-        "x-ms-visibility": "advanced"
+        "x-ms-visibility": "advanced",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/2/object/language/getAutocomplete/{sSelector}": {
@@ -907,7 +981,12 @@
         "description": "Get the list of Language to be used in a dropdown or autocomplete control.",
         "operationId": "Language_GetAutocomplete_V2",
         "summary": "Retrieve Languages and IDs",
-        "x-ms-visibility": "advanced"
+        "x-ms-visibility": "advanced",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/2/object/secretquestion/getAutocomplete/{sSelector}": {
@@ -970,7 +1049,12 @@
         "description": "Get the list of Secretquestion to be used in a dropdown or autocomplete control.",
         "operationId": "Secretquestion_GetAutocomplete_V2",
         "summary": "Retrieve Secretquestions and IDs",
-        "x-ms-visibility": "advanced"
+        "x-ms-visibility": "advanced",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/2/object/taxassignment/getAutocomplete/{sSelector}": {
@@ -1034,7 +1118,12 @@
         "description": "Get the list of Taxassignment to be used in a dropdown or autocomplete control.",
         "operationId": "Taxassignment_GetAutocomplete_V2",
         "summary": "Retrieve Taxassignments and IDs",
-        "x-ms-visibility": "advanced"
+        "x-ms-visibility": "advanced",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/2/object/user/getAutocomplete/{sSelector}": {
@@ -1114,7 +1203,12 @@
         "description": "Get the list of User to be used in a dropdown or autocomplete control.",
         "operationId": "User_GetAutocomplete_V2",
         "summary": "Retrieve Users and IDs",
-        "x-ms-visibility": "advanced"
+        "x-ms-visibility": "advanced",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/2/object/userlogintype/getAutocomplete/{sSelector}": {
@@ -1198,7 +1292,12 @@
         "description": "Get the list of Userlogintype to be used in a dropdown or autocomplete control.",
         "operationId": "Userlogintype_GetAutocomplete_V2",
         "summary": "Retrieve Userlogintypes and IDs",
-        "x-ms-visibility": "advanced"
+        "x-ms-visibility": "advanced",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/3/object/ezsigndocument": {
@@ -1236,7 +1335,12 @@
         "description": "The endpoint allows to create one or many elements at once.",
         "operationId": "Ezsigndocument_CreateObject_V3",
         "summary": "Create a new Ezsigndocument",
-        "x-ms-visibility": "important"
+        "x-ms-visibility": "important",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/3/object/ezsigndocument/{pkiEzsigndocumentID}/applyEzsigntemplate": {
@@ -1288,7 +1392,12 @@
         "description": "This endpoint applies a predefined template to the ezsign document.\nThis allows to automatically apply all the form and signature fields on a document in a single step.\n\nThe document must not already have fields otherwise an error will be returned.",
         "operationId": "Ezsigndocument_ApplyEzsigntemplate_V3",
         "summary": "Apply an Ezsigntemplate to the Ezsigndocument",
-        "x-ms-visibility": "important"
+        "x-ms-visibility": "important",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/3/object/ezsignfolder": {
@@ -1320,7 +1429,12 @@
         "description": "The endpoint allows to create one or many elements at once.",
         "operationId": "Ezsignfolder_CreateObject_V3",
         "summary": "Create a new Ezsignfolder",
-        "x-ms-visibility": "important"
+        "x-ms-visibility": "important",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/3/object/ezsignfolder/{pkiEzsignfolderID}": {
@@ -1354,7 +1468,12 @@
         },
         "description": "",
         "operationId": "Ezsignfolder_GetObject_V3",
-        "summary": "Retrieve an existing Ezsignfolder"
+        "summary": "Retrieve an existing Ezsignfolder",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/3/object/ezsignfolder/{pkiEzsignfolderID}/send": {
@@ -1406,7 +1525,12 @@
         "description": "",
         "operationId": "Ezsignfolder_Send_V3",
         "summary": "Send the Ezsignfolder to the signatories for signature",
-        "x-ms-visibility": "important"
+        "x-ms-visibility": "important",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     },
     "/3/object/ezsignfoldersignerassociation": {
@@ -1438,7 +1562,12 @@
         "description": "The endpoint allows to create one or many elements at once.",
         "operationId": "Ezsignfoldersignerassociation_CreateObject_V3",
         "summary": "Create a new Ezsignfoldersignerassociation",
-        "x-ms-visibility": "important"
+        "x-ms-visibility": "important",
+        "x-presentations": [
+          "Ezsign",
+          "PowerAutomate",
+          "Salesforce"
+        ]
       }
     }
   },
@@ -2250,7 +2379,7 @@
       "type": "object"
     },
     "Field-bActivesessionAttachment": {
-      "description": "Can access attachment when we clone a user",
+      "description": "Whether the user can access attachments when their session is cloned",
       "example": false,
       "type": "boolean"
     },
